@@ -18,7 +18,14 @@
 #include "FirmwareFlasher.h"
 
 namespace {
-constexpr char latestReleaseUrl[] = "https://api.github.com/repos/crosspoint-reader/crosspoint-reader/releases/latest";
+// Points at OUR fork, not upstream crosspoint-reader/crosspoint-reader. This
+// build carries features (Sync Articles) that don't exist upstream; pointing
+// this at upstream's releases would mean "Check for Update" eventually finds
+// a newer upstream tag and offers to OTA-flash stock firmware right over this
+// one, silently dropping those features the next time someone taps update.
+// Until we cut our own GitHub release here, this 404s and checkForUpdate()
+// correctly reports NO_UPDATE -- that's the safe default, not a bug.
+constexpr char latestReleaseUrl[] = "https://api.github.com/repos/realkenlee/crosspoint-reader/releases/latest";
 }  // namespace
 
 OtaUpdater::OtaUpdaterError OtaUpdater::checkForUpdate() {
